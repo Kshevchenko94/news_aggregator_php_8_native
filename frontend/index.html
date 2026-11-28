@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Aggregator</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header>
+    <h1>News Aggregator</h1>
+</header>
+
+<main>
+    <section class="filters">
+        <div class="filter-group">
+            <label for="category">Категория</label>
+            <select id="category">
+                <option value="">Все</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label for="dateFrom">С даты</label>
+            <input type="date" id="dateFrom">
+        </div>
+        <div class="filter-group">
+            <label for="dateTo">По дату</label>
+            <input type="date" id="dateTo">
+        </div>
+        <button id="applyFilters">Применить</button>
+        <button id="resetFilters">Сбросить</button>
+    </section>
+
+    <section id="newsList" class="news-list"></section>
+
+    <section class="pagination">
+        <button id="prevPage" disabled>← Назад</button>
+        <span id="pageInfo"></span>
+        <button id="nextPage" disabled>Вперёд →</button>
+    </section>
+</main>
+
+<script src="./js/app.js"></script>
+</body>
+</html>

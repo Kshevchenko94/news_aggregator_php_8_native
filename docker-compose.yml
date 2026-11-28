@@ -1,0 +1,58 @@
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: news_nginx
+    ports:
+      - "3000:80"
+      - "8081:8081"
+    volumes:
+      - ./backend/public:/var/www/backend/public:ro
+      - ./frontend:/var/www/frontend:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+    networks:
+      - news_net
+
+  php:
+    build:
+      context: ./docker/php
+    container_name: news_php
+    volumes:
+      - ./backend:/var/www/backend
+      - ./docker/php/custom.ini:/usr/local/etc/php/conf.d/custom.ini:ro
+    env_file:
+      - ./backend/.env
+    depends_on:
+      - db
+      - memcached
+    networks:
+      - news_net
+
+  db:
+    image: mysql:8.0
+    container_name: news_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - db_data:/var/lib/mysql
+    networks:
+      - news_net
+
+  memcached:
+    image: memcached:1.6-alpine
+    container_name: news_memcached
+    ports:
+      - "11211:11211"
+    networks:
+      - news_net
+
+volumes:
+  db_data:
+
+networks:
+  news_net:
+    driver: bridge

@@ -1,0 +1,23 @@
+# Зависимости
+/vendor/
+
+# Переменные окружения
+.env
+.env.local
+
+# Логи и кэш
+*.log
+var/cache/
+var/log/
+.phpunit.cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Docker volumes
+docker/mysql/data/

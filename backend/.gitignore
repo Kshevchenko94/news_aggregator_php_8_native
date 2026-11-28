@@ -1,0 +1,30 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+**/vendor/
+**/node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs & cache
+**/var/
+**/.phpunit.cache/
+**/coverage/
+.phpunit.result.cache
+.php-cs-fixer.cache
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docker
+**/*.log

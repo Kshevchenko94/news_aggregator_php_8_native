@@ -1,0 +1,46 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+use App\Infrastructure\Di\Container;
+
+if ($argc < 2) {
+    echo "Usage: php console <command>\n";
+    echo "Available commands:\n";
+    echo "  sync:ria    Sync news from RIA.ru archive\n";
+    exit(1);
+}
+
+$command = $argv[1];
+$container = Container::get();
+
+try {
+    match ($command) {
+        'sync:ria' => syncRia($container),
+        default => throw new InvalidArgumentException("Unknown command: $command"),
+    };
+} catch (Throwable $e) {
+    echo "Error: {$e->getMessage()}\n";
+    echo $e->getTraceAsString() . "\n";
+    exit(1);
+}
+
+/**
+ * @throws Throwable
+ */
+function syncRia(Container $container): void
+{
+    $config = $container->getConfig();
+    $url = $config->rss['feed_url'];
+
+    echo "Syncing RIA.ru archive: $url\n";
+    $useCase = $container->getSyncRssUseCase();
+    $result = $useCase->execute($url);
+
+    echo "Channel: {$result['channel']}\n";
+    echo "Total: {$result['total']}\n";
+    echo "New: {$result['new']}\n";
+    echo "Media: {$result['media']}\n";
+}
